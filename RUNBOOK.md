@@ -1,0 +1,69 @@
+# Runbook
+
+Notes for the person using the skill. This file is never copied into a project.
+
+## Practice run (about 45 minutes)
+
+A design-token browser exercises both ticket types: it has real logic and real UI.
+
+```
+npm create vite@latest dryrun -- --template react-ts
+cd dryrun && npm install && npm install -D vitest
+git init && git add -A && git commit -m "Vite React TS starter"
+```
+
+Add a README with this brief, a `tokens.json` of eight or ten colours, and commit both:
+
+> Build a page that lists the colour tokens in `tokens.json` (name, hex value). The user can filter by name. Each token shows whether it passes WCAG AA contrast against white and against black. Handle the empty-filter state. Keyboard accessible.
+
+Then, in a new Claude Code conversation: `/kickoff sprint`.
+
+## What only you can check
+
+`/kickoff check` covers what a script can see. Three things need your eyes:
+
+- **The guard's prompt.** After the first test is committed, ask Claude to change it. An approval prompt naming the file should appear. Check this in the permission mode you intend to use; if auto-accept swallows it, use the fallback below.
+- **The agreement loads.** `/kickoff next` reports if it had to read the agreement by hand. If it says so, the import is not loading.
+- **The subagents load.** Type `@` in a new conversation and look for `journalist` and `reviewer`.
+
+Also worth timing: how long kickoff takes, how long one journalist call takes, and how much of the session goes to process. Under 20% is the target.
+
+**Guard fallback.** If the approval prompt never appears, remove the `hooks` block from the project's `.claude/settings.json` and use a permission rule. It is blunter (it also prompts when new tests are created) but needs no script:
+
+```json
+{
+  "permissions": {
+    "ask": [
+      "Edit(**/*.test.*)",
+      "Edit(**/*.spec.*)",
+      "Edit(**/__tests__/**)",
+      "Edit(**/tests/**)"
+    ]
+  }
+}
+```
+
+## Timed work: a two-hour budget
+
+Before opening Claude: clone, install, run the app, run the tests and lint yourself. If the brief limits what tooling or files you may bring, follow the brief and say what you left out.
+
+| Clock | What | Leaves behind |
+| --- | --- | --- |
+| 0:00 to 0:10 | Orient yourself, then `/kickoff sprint` | Baseline tag, scaffold commit |
+| 0:10 to 0:25 | Talk it through; approve the context; agree five to seven tickets | `process/context.md`, tickets, second commit |
+| 0:25 to 1:35 | New conversation. `/kickoff next`, once per ticket | Ticket commits, journal entries |
+| 1:35 to 1:50 | `/kickoff review`, then fix the top findings only | Fix commits |
+| 1:50 to 2:00 | Final test and lint run, record cuts in `process/context.md`, push | Clean history |
+
+At 1:15, look at `process/tickets/todo/`. Anything that will not finish gets a **Cut** entry in the journal (start a message with `journal:`) and a line in the context file. A stated cut is a decision; an unexplained gap is a miss.
+
+## Presenting the work
+
+1. The task in your own words, and the baseline you found.
+2. `process/context.md`: what you chose and what you rejected.
+3. The ticket list, then `git log --oneline` to show each ticket landing.
+4. One ticket in depth: the test first, then the code, then the passing run or the screen.
+5. From the journal: one place you overruled Claude and one thing that broke.
+6. The reviewer's findings and what you did about them.
+7. What you cut, and what you would do with more time.
+8. `process/README.md`: where the method comes from, and where it departs from its sources.
