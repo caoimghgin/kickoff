@@ -98,8 +98,21 @@ if git rev-parse --git-dir >/dev/null 2>&1; then
   fi
   if git remote get-url origin >/dev/null 2>&1; then
     ok "origin remote is set, so branches can be pushed"
+    if ! command -v gh >/dev/null 2>&1; then
+      note "GitHub CLI (gh) not installed: no pull requests; 'merge' will merge locally"
+    elif ! gh auth status >/dev/null 2>&1; then
+      note "GitHub CLI signed out (run 'gh auth login'): no pull requests; 'merge' will merge locally"
+    else
+      ok "GitHub CLI is signed in, so pull requests can be opened"
+      settings=$(gh repo view --json squashMergeAllowed,rebaseMergeAllowed 2>/dev/null)
+      case "$settings" in
+        *'"squashMergeAllowed":true'*|*'"rebaseMergeAllowed":true'*)
+          note "GitHub allows squash or rebase merges, which erase the test-first commits (gh repo edit --enable-squash-merge=false --enable-rebase-merge=false)" ;;
+        *'"squashMergeAllowed":false'*) ok "GitHub allows merge commits only" ;;
+      esac
+    fi
   else
-    note "no 'origin' remote: branches and main will stay local"
+    note "no 'origin' remote: no pull requests; 'merge' will merge locally"
   fi
   if git rev-parse --verify refs/tags/baseline >/dev/null 2>&1; then
     ok "baseline tag exists"

@@ -20,13 +20,13 @@ Open a Claude Code conversation in any git repository.
 | --- | --- |
 | `/kickoff` | Installs the scaffold, reads the repo, talks the project through with you, writes the agreed context, cuts tickets, and checks the setup |
 | `/kickoff sprint` | The same, for timed work: at most five questions, five to seven tickets |
-| `/kickoff next` | Branches from `main`, works the next ticket, then stops so you can read the diff |
+| `/kickoff next` | Branches from `main`, works the next ticket, then stops so you can read the diff and open a pull request |
 | `/kickoff review` | A second agent with fresh context reviews the whole change against the tickets |
 | `/kickoff check` | Verifies the setup and prints a pass or fail list |
 
 The usual run is `/kickoff`, then a **new conversation**, then `/kickoff next` once per ticket, then `/kickoff review`.
 
-Nothing is ever done on `main`. Kickoff works on a `kickoff-YYYY-MM-DD` branch, and each ticket on a branch named after it, pushed after every commit. When a branch is ready, **say "commit"**: Claude merges it into `main` with a merge commit (never a squash, so the failing-test commit stays visible), pushes, and deletes the branch. If you type `/kickoff next` before saying "commit", Claude stops and asks.
+Nothing is ever done on `main`. Kickoff works on a `kickoff-YYYY-MM-DD` branch, and each ticket on a branch named after it, pushed after every commit. When a branch is ready, **say "commit"**: Claude opens a pull request. You merge it on GitHub, or **say "merge"** and Claude merges it with a merge commit (never a squash, so the failing-test commit stays visible) and deletes the branch. If you start the next ticket while a pull request is still open, Claude stops and asks. Without GitHub, "merge" merges locally.
 
 ## What it adds to a project
 

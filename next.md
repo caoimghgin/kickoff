@@ -9,8 +9,8 @@ Do these silently and report only problems, in one line each:
 - **Agreement loaded?** The contents of `process/context.md` should already be in your context through the working agreement. If they are not, read `process/context.md` and `.claude/rules/working-agreement.md` now and tell the developer: "The agreement did not load automatically; I have read it by hand."
 - **Subagents available?** `journalist` and `reviewer` should be among the subagents you can call. If `journalist` is missing, say so and write journal entries yourself, in the format at the top of `process/JOURNAL.md`.
 - **Fresh session?** If this conversation is the one that ran `/kickoff` (the kickoff hand-over is above), stop. The test guard, the agreement, and the subagents load only when a session starts, so work done here runs without them. Tell the developer to open a new conversation and type `/kickoff next` there.
-- **Previous work merged?** Run `git branch --show-current` and `git branch --no-merged main`. If you are on a branch other than `main`, or any branch is unmerged, stop and ask: "Branch `X` is not merged into `main`. Say "commit" to merge it, or tell me to leave it." Do not start a ticket on top of unmerged work.
-- **Remote?** If `git remote get-url origin` fails, say in one line that branches will stay local, then carry on.
+- **GitHub?** Check `git remote get-url origin` and `gh auth status`. If either fails, say in one line that there will be no pull requests and that "merge" will merge locally, then carry on.
+- **Previous work merged?** `git switch main` and `git pull --ff-only` (if there is an `origin`), then delete local branches whose work is now in `main` with `git branch -d`. If `gh pr list --state open` shows an open pull request, or `git branch --no-merged main` lists a branch, stop and ask: "`X` is not merged yet. Merge it on GitHub or say "merge", or tell me to leave it." Do not start a ticket on top of unmerged work.
 - **Kicked off?** If `process/context.md` is still an empty template or `process/tickets/todo/` has no tickets, stop and tell the developer to run `/kickoff` first.
 
 ## 2. Pick the ticket
@@ -55,7 +55,7 @@ Reply with four short lines and nothing more:
 
 - **Done:** what now exists.
 - **Verified:** what you ran or checked, and what the developer still needs to look at.
-- **Branch:** its name, and whether it is pushed. Say "commit" to merge it into `main`.
+- **Branch:** its name, and whether it is pushed. Say "commit" to open the pull request.
 - **Next:** the id and title of the next ticket, or "none".
 
-Then stop. Do not merge and do not start the next ticket. The developer reads the diff, says "commit", and types `/kickoff next` when ready.
+Then stop. Do not open the pull request, merge, or start the next ticket. The developer reads the diff and says "commit"; you open the pull request; they merge it on GitHub or say "merge"; then "kickoff next".

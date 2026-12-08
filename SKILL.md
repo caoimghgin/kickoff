@@ -86,7 +86,9 @@ Propose the ticket list in chat: id, title, type (`logic`, `ui`, `chore`), and a
 3. Run `bash "${CLAUDE_SKILL_DIR}/scripts/kickoff.sh" check` and show the output unedited. Fix any FAIL before going on.
 4. End with exactly this hand-over, filling in the ticket:
 
-> Kickoff is done, on branch `kickoff-YYYY-MM-DD`. **Say "commit"** and I will merge it into `main` and delete the branch.
+> Kickoff is done, on branch `kickoff-YYYY-MM-DD`. **Say "commit"** and I will open a pull request. Merge it on GitHub, or say "merge" and I will.
 > Then **open a new conversation and type `/kickoff next`** to start T-001: (title). The new conversation is needed because the working agreement, the subagents, and the test guard load when a session starts.
 
-When the developer says "commit", finish the branch as the working agreement describes.
+When the developer says "commit" or "merge", do what the working agreement describes.
+
+If `gh repo view --json squashMergeAllowed,rebaseMergeAllowed,deleteBranchOnMerge` shows squash or rebase merging allowed, tell the developer once that either would erase the separate test commits, and offer to run `gh repo edit --enable-squash-merge=false --enable-rebase-merge=false --delete-branch-on-merge`. It changes their GitHub settings, so run it only if they agree.
