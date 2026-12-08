@@ -27,9 +27,15 @@ You are starting a project with the developer. Do the phases in order. Write no 
 
 If the argument is `sprint`, this is timed work: keep the whole kickoff under fifteen minutes, ask at most five questions, and aim for five to seven tickets.
 
-## Phase 1: Scaffold
+## Phase 1: Branch, then scaffold
 
-Run:
+Nothing is done on `main`, kickoff included. Before any file changes:
+
+1. Run `git status`. If there are uncommitted changes, stop and ask. If the repository has no commits yet, ask the developer to make an initial commit on `main` first.
+2. `git switch main`, then `git pull --ff-only` if there is an `origin` remote.
+3. `git switch -c kickoff-YYYY-MM-DD`, with today's date. Every kickoff commit goes on this branch.
+
+Then run:
 
 ```
 bash "${CLAUDE_SKILL_DIR}/scripts/kickoff.sh" install
@@ -39,7 +45,7 @@ Read its output. Tell the developer in two or three lines what was created and w
 
 Then read `.claude/rules/working-agreement.md` yourself. It was just installed, so it is not in your context yet, and you are bound by it from here on.
 
-Commit the scaffold on its own: `T-000: add working agreement and process scaffold`.
+Commit the scaffold on its own: `T-000: add working agreement and process scaffold`. Push the branch (`git push -u origin HEAD`) if there is an `origin`; if there is not, say once that work will stay local.
 
 ## Phase 2: Orient
 
@@ -76,9 +82,11 @@ Propose the ticket list in chat: id, title, type (`logic`, `ui`, `chore`), and a
 ## Phase 6: Record, verify, hand over
 
 1. Append the first entry to `process/JOURNAL.md` yourself, in the format at the top of that file: kind **Decision**, covering the approach chosen, the approaches rejected, and who decided.
-2. Commit: `T-000: agree context and cut tickets`.
+2. Commit: `T-000: agree context and cut tickets`, and push.
 3. Run `bash "${CLAUDE_SKILL_DIR}/scripts/kickoff.sh" check` and show the output unedited. Fix any FAIL before going on.
 4. End with exactly this hand-over, filling in the ticket:
 
-> Kickoff is done. **Open a new conversation and type `/kickoff next`** to start T-001: (title).
-> The new conversation is needed because the working agreement, the subagents, and the test guard load when a session starts.
+> Kickoff is done, on branch `kickoff-YYYY-MM-DD`. **Say "commit"** and I will merge it into `main` and delete the branch.
+> Then **open a new conversation and type `/kickoff next`** to start T-001: (title). The new conversation is needed because the working agreement, the subagents, and the test guard load when a session starts.
+
+When the developer says "commit", finish the branch as the working agreement describes.

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Commit-message check, called by git's commit-msg hook.
 #
-# Rule: every commit message starts with a ticket id, and that ticket exists.
+# Rules: no direct commits on main (merges excepted), and every commit message
+# starts with a ticket id whose ticket file exists.
 #   T-003: add empty state to results list
 #   T-003 test: cover empty results
 #
@@ -12,6 +13,21 @@ msg_file="$1"
 
 # First line that is not blank and not a git comment.
 subject=$(grep -v '^#' "$msg_file" | grep -v '^[[:space:]]*$' | head -n 1)
+
+# No direct commits on main: work happens on a branch and reaches main by merge.
+# KICKOFF_TEST_BRANCH lets /kickoff check exercise this without switching branch.
+branch="${KICKOFF_TEST_BRANCH:-$(git symbolic-ref --short -q HEAD 2>/dev/null)}"
+case "$branch" in
+  main|master)
+    if [ -n "${KICKOFF_TEST_BRANCH:-}" ] || ! git rev-parse -q --verify MERGE_HEAD >/dev/null 2>&1; then
+      {
+        echo "Commit rejected: no direct commits on $branch."
+        echo "  Create a branch first: git switch -c T-003-short-title"
+        echo "  Work reaches $branch only by merge, when the developer says \"commit\"."
+      } >&2
+      exit 1
+    fi ;;
+esac
 
 # Commits git writes for itself are let through.
 case "$subject" in

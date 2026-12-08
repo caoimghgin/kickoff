@@ -20,11 +20,13 @@ Open a Claude Code conversation in any git repository.
 | --- | --- |
 | `/kickoff` | Installs the scaffold, reads the repo, talks the project through with you, writes the agreed context, cuts tickets, and checks the setup |
 | `/kickoff sprint` | The same, for timed work: at most five questions, five to seven tickets |
-| `/kickoff next` | Works the next ticket, then stops so you can read the diff |
+| `/kickoff next` | Branches from `main`, works the next ticket, then stops so you can read the diff |
 | `/kickoff review` | A second agent with fresh context reviews the whole change against the tickets |
 | `/kickoff check` | Verifies the setup and prints a pass or fail list |
 
 The usual run is `/kickoff`, then a **new conversation**, then `/kickoff next` once per ticket, then `/kickoff review`.
+
+Nothing is ever done on `main`. Kickoff works on a `kickoff-YYYY-MM-DD` branch, and each ticket on a branch named after it, pushed after every commit. When a branch is ready, **say "commit"**: Claude merges it into `main` with a merge commit (never a squash, so the failing-test commit stays visible), pushes, and deletes the branch. If you type `/kickoff next` before saying "commit", Claude stops and asks.
 
 ## What it adds to a project
 
@@ -44,7 +46,7 @@ Nothing that already exists is overwritten, and running `/kickoff` twice is safe
 ## The two checks
 
 - **Test guard.** Before the agent edits a test that is already committed, Claude Code asks you to approve. New and uncommitted tests can be written freely. The guard loads when a session starts, so it is not active in the conversation that ran `/kickoff`; `/kickoff next` refuses to run there.
-- **Ticket ids.** A git `commit-msg` hook rejects any commit whose message does not start with the id of an existing ticket, such as `T-003: add empty state`. It applies to your own commits too.
+- **Ticket ids and branches.** A git `commit-msg` hook rejects any commit whose message does not start with the id of an existing ticket, such as `T-003: add empty state`, and any commit made directly on `main` other than a merge. It applies to your own commits too.
 
 Limits worth knowing: the test guard covers the agent's file-editing tools, so a shell command could still rewrite a test; git hooks are not copied when a repository is cloned; and `git commit --no-verify` bypasses the ticket check. The working agreement forbids all three workarounds, and the reviewer reports any test changed after its first commit.
 

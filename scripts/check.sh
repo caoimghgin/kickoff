@@ -59,22 +59,28 @@ fi
 if [ -x .claude/hooks/check-commit-msg.sh ]; then
   tmp=$(mktemp)
   echo "no ticket here" > "$tmp"
-  if .claude/hooks/check-commit-msg.sh "$tmp" >/dev/null 2>&1; then
+  if KICKOFF_TEST_BRANCH=check .claude/hooks/check-commit-msg.sh "$tmp" >/dev/null 2>&1; then
     bad "commit check accepted a message with no ticket id"
   else
     ok "commit check rejects a message with no ticket id"
   fi
   echo "T-000: kickoff" > "$tmp"
-  if .claude/hooks/check-commit-msg.sh "$tmp" >/dev/null 2>&1; then
+  if KICKOFF_TEST_BRANCH=check .claude/hooks/check-commit-msg.sh "$tmp" >/dev/null 2>&1; then
     ok "commit check accepts a well-formed message"
   else
     bad "commit check rejected a well-formed message"
   fi
   echo "T-999: no such ticket" > "$tmp"
-  if [ -d process/tickets ] && .claude/hooks/check-commit-msg.sh "$tmp" >/dev/null 2>&1; then
+  if [ -d process/tickets ] && KICKOFF_TEST_BRANCH=check .claude/hooks/check-commit-msg.sh "$tmp" >/dev/null 2>&1; then
     bad "commit check accepted a ticket id with no ticket file"
   else
     ok "commit check rejects a ticket id with no ticket file"
+  fi
+  echo "T-000: on main" > "$tmp"
+  if KICKOFF_TEST_BRANCH=main .claude/hooks/check-commit-msg.sh "$tmp" >/dev/null 2>&1; then
+    bad "commit check accepted a direct commit on main"
+  else
+    ok "commit check rejects direct commits on main"
   fi
   rm -f "$tmp"
 else
@@ -89,6 +95,11 @@ if git rev-parse --git-dir >/dev/null 2>&1; then
     ok "the project's own commit-msg hook calls the commit check"
   else
     bad "git is not wired to the commit check (see the HOOK NOTE from /kickoff)"
+  fi
+  if git remote get-url origin >/dev/null 2>&1; then
+    ok "origin remote is set, so branches can be pushed"
+  else
+    note "no 'origin' remote: branches and main will stay local"
   fi
   if git rev-parse --verify refs/tags/baseline >/dev/null 2>&1; then
     ok "baseline tag exists"
