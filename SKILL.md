@@ -1,8 +1,8 @@
 ---
 name: kickoff
-description: Ticketed, test-guarded, journaled work with Claude. "/kickoff" scaffolds a repo and agrees the project context before any code; "/kickoff next" works the next ticket; "/kickoff review" runs a fresh-eyes review; "/kickoff check" verifies the setup.
+description: Ticketed, test-guarded, journaled work with Claude. "/kickoff" scaffolds a repo and agrees the project context before any code; "/kickoff next" works the next ticket; "/kickoff review" runs a fresh-eyes review; "/kickoff check" verifies the setup. The developer often speaks commands by voice, so also run it when they say "kickoff" or "kick off" with a mode, such as "kickoff next", "kick off next", "next ticket", "kickoff review", "kickoff check", or "kickoff sprint", and pass the mode as the argument. Run it only when the developer asks for kickoff or one of its modes. Never start it on your own judgment because a project seems new.
 argument-hint: "[sprint | next | review | check]"
-disable-model-invocation: true
+disable-model-invocation: false
 allowed-tools: Bash(bash "${CLAUDE_SKILL_DIR}/scripts/kickoff.sh" *)
 ---
 
