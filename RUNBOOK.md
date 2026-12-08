@@ -56,10 +56,10 @@ Before opening Claude: clone, install, run the app, run the tests and lint yours
 | Clock | What | Leaves behind |
 | --- | --- | --- |
 | 0:00 to 0:10 | Orient yourself, then `/kickoff sprint` | Baseline tag, scaffold commit |
-| 0:10 to 0:25 | Talk it through; approve the context; agree five to seven tickets | `process/context.md`, tickets, second commit |
-| 0:25 to 1:35 | New conversation. `/kickoff next`, once per ticket | Ticket commits, journal entries |
-| 1:35 to 1:50 | `/kickoff review`, then fix the top findings only | Fix commits |
-| 1:50 to 2:00 | Final test and lint run, record cuts in `process/context.md`, push | Clean history |
+| 0:10 to 0:25 | Talk it through; approve the context; agree five to seven tickets; say "commit" | `process/context.md`, tickets, kickoff branch merged |
+| 0:25 to 1:35 | New conversation. `/kickoff next`, read the diff, say "commit"; once per ticket | One merged branch per ticket, journal entries |
+| 1:35 to 1:50 | `/kickoff review`, say "commit", then `/kickoff next` for the top fixes only | Review record, fix branches merged |
+| 1:50 to 2:00 | Final test and lint run on `main`, record cuts in `process/context.md` | Merged history on GitHub |
 
 Estimates run low. On one project, tickets estimated at 49 minutes in total took about two hours. Plan for roughly 2.5 times the estimate, and cut early.
 
@@ -69,7 +69,7 @@ At 1:15, look at `process/tickets/todo/`. Anything that will not finish gets a *
 
 1. The task in your own words, and the baseline you found.
 2. `process/context.md`: what you chose and what you rejected.
-3. The ticket list, then `git log --oneline` to show each ticket landing.
+3. The ticket list, then `git log --oneline --graph main` to show each ticket landing as its own branch: test commit, fix, merge.
 4. One ticket in depth: the test first, then the code, then the passing run or the screen.
 5. From the journal: one place you overruled Claude and one thing that broke.
 6. The reviewer's findings and what you did about them.

@@ -41,6 +41,19 @@ Use the components, tokens, naming, file layout, and libraries already here. Do 
 - Test-only commits say so: `T-003 test: cover empty results`.
 - Commit only when tests and lint pass, or say in the message what is failing and why.
 
+## Branches: never work on `main`
+
+- All work happens on a branch, created before the first edit. Kickoff uses `kickoff-YYYY-MM-DD`. A ticket uses its file name without `.md`, such as `T-004-empty-state`. A review uses `review-YYYY-MM-DD`. A git hook rejects any commit made directly on `main` other than a merge.
+- Commit on the branch as you go and push after every commit (`git push -u origin HEAD` the first time, then `git push`). That needs no permission. For a `logic` ticket the failing-test commit is pushed before the fix, so the test-first record is visible.
+- **When the developer says "commit", finish the branch:**
+  1. Check that everything on the branch is committed and that tests and lint pass. If not, say what is missing and stop.
+  2. `git switch main`, then `git pull --ff-only` if there is an `origin`.
+  3. `git merge --no-ff <branch>`. A merge commit keeps the ticket's commits grouped and the test commit visible. Never squash or rebase. If the merge conflicts, stop and ask.
+  4. Push `main`, then delete the branch: `git branch -d <branch>` and `git push origin --delete <branch>`.
+  5. Say in one line what was merged and that the branch is gone.
+- Only the developer's "commit" merges to `main` or deletes a branch. Never force-push `main`.
+- If you are asked to start new work while a branch is still unmerged, stop and ask. Do not start a ticket on top of unmerged work.
+
 ## Journal
 
 Use the `journalist` subagent to append to `process/JOURNAL.md`:
