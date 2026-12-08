@@ -15,6 +15,15 @@ If that content is not visible to you, read `process/context.md` before doing an
 3. **Close properly.** Tick the "Done when" boxes, fill in "Result", move the ticket to `process/tickets/done/`, hand the journalist its facts, then commit.
 4. **Changing the plan.** If the approach in `process/context.md` needs to change, stop, agree it with the developer, update the file, and journal why.
 
+## The record is append-only
+
+- A ticket in `process/tickets/done/` is never edited, and a journal entry is never edited once written. If either turns out to be wrong, write a new ticket or a new entry that names the old one and says what was wrong.
+- Tickets that are not being worked now go in `process/tickets/backlog/`. They move to `todo/` only when the developer says so.
+
+## Numbers need evidence
+
+Any figure you put in a document, a journal entry, a ticket, or a code comment (a tolerance, a size, a timing, a count) cites the check that produced it: the test, command, or measurement. If nothing measured it, write "not measured". The same applies to rejecting an option as "not needed" or "not worth it": name the check that showed it, or say it was a judgment and not a measurement.
+
 ## This repo's conventions win
 
 Use the components, tokens, naming, file layout, and libraries already here. Do not add a dependency, a new pattern, or a new folder structure without asking the developer first. If you cannot find an existing convention, ask rather than invent one.

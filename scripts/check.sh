@@ -107,7 +107,8 @@ fi
 
 todo=$(ls process/tickets/todo/T-*.md 2>/dev/null | wc -l | tr -d ' ')
 done_n=$(ls process/tickets/done/T-*.md 2>/dev/null | wc -l | tr -d ' ')
-if [ "$((todo + done_n))" -gt 0 ]; then ok "tickets: $todo to do, $done_n done"; else note "no tickets yet"; fi
+backlog=$(ls process/tickets/backlog/T-*.md 2>/dev/null | wc -l | tr -d ' ')
+if [ "$((todo + done_n))" -gt 0 ]; then ok "tickets: $todo to do, $done_n done, $backlog in backlog"; else note "no tickets yet"; fi
 
 entries=$(grep -c '^## [0-9][0-9]:[0-9][0-9]' process/JOURNAL.md 2>/dev/null)
 if [ "${entries:-0}" -gt 0 ]; then ok "journal has $entries entries"; else note "journal has no entries yet"; fi

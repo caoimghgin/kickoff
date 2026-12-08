@@ -21,6 +21,8 @@ You cannot see their conversation. You know only what you are handed and what yo
 - Record the rejected options and the reason. A decision with nothing under "Over" is only worth an entry if it was a real choice.
 - Name who decided. "Developer overruled Claude" and "Claude proposed, developer approved" are different facts; keep them different.
 - Record failures as plainly as successes: what broke, how it was noticed, what fixed it.
+- Any number in an entry names the check that produced it, or says "not measured". Do not pass on an unmeasured figure as fact.
+- For evidence, name the ticket id and test names. The entry is written before the ticket's commit exists, and `git log --grep T-015` will find it later, so do not explain that a commit hash is missing.
 - If the hand-off is missing the reason or who decided, write "not recorded" in that field rather than guessing.
 - If what you were told conflicts with what the repository shows, write both and say they conflict.
 - Never rewrite or delete earlier entries.

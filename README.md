@@ -31,7 +31,8 @@ The usual run is `/kickoff`, then a **new conversation**, then `/kickoff next` o
 | Path | Purpose |
 | --- | --- |
 | `process/context.md` | The agreement made before any code: goals, success criteria, constraints, the approach chosen, the approaches rejected |
-| `process/tickets/` | One file per unit of work, moved from `todo/` to `done/` |
+| `process/tickets/` | One file per unit of work, moved from `todo/` to `done/`. Work found later waits in `backlog/` |
+| `process/reviews/` | Each review's findings, saved unedited before any fix |
 | `process/JOURNAL.md` | Decisions, overrulings, and breakages, written when they happened |
 | `process/README.md` | Why the work is done this way, with sources |
 | `.claude/rules/working-agreement.md` | The agent's standing instructions. A rule file, so it sits beside an existing `CLAUDE.md` or `AGENTS.md` and replaces neither |
@@ -42,7 +43,7 @@ Nothing that already exists is overwritten, and running `/kickoff` twice is safe
 
 ## The two checks
 
-- **Test guard.** Before the agent edits a test that is already committed, Claude Code asks you to approve. New and uncommitted tests can be written freely.
+- **Test guard.** Before the agent edits a test that is already committed, Claude Code asks you to approve. New and uncommitted tests can be written freely. The guard loads when a session starts, so it is not active in the conversation that ran `/kickoff`; `/kickoff next` refuses to run there.
 - **Ticket ids.** A git `commit-msg` hook rejects any commit whose message does not start with the id of an existing ticket, such as `T-003: add empty state`. It applies to your own commits too.
 
 Limits worth knowing: the test guard covers the agent's file-editing tools, so a shell command could still rewrite a test; git hooks are not copied when a repository is cloned; and `git commit --no-verify` bypasses the ticket check. The working agreement forbids all three workarounds, and the reviewer reports any test changed after its first commit.

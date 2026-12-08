@@ -5,8 +5,9 @@ This project is built by a person directing an AI coding agent (Claude Code). Th
 | File | What it is |
 | --- | --- |
 | `context.md` | The agreement made before any code: goals, success criteria, constraints, the approach chosen, and the approaches rejected |
-| `tickets/` | One file per unit of work. `todo/` is outstanding, `done/` is finished. Commit messages start with the ticket id, so `git log --grep T-003` shows everything done for a ticket |
-| `JOURNAL.md` | Decisions, overrulings, and breakages, written at the time they happened |
+| `tickets/` | One file per unit of work. `todo/` is outstanding, `done/` is finished, `backlog/` holds work found later and not yet scheduled. Commit messages start with the ticket id, so `git log --grep T-003` shows everything done for a ticket |
+| `JOURNAL.md` | Decisions, overrulings, and breakages, written at the time they happened. Never edited; corrections are new entries |
+| `reviews/` | Each fresh-eyes review, saved unedited before anything was fixed |
 
 The agent's standing instructions are in `.claude/rules/working-agreement.md`. Two checks in `.claude/hooks/` enforce the rules that matter most. One asks for human approval before the agent edits a test that is already committed. The other is wired into git and rejects any commit whose message does not start with the id of an existing ticket. Git hooks are not copied when a repository is cloned, so the second check runs only in the clone where the work was done; the commit history is the evidence that it held.
 

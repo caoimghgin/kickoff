@@ -43,6 +43,12 @@ Also worth timing: how long kickoff takes, how long one journalist call takes, a
 }
 ```
 
+**Narrow widths.** Chrome will not size a window below about 431px, so check 320px by loading the page in an iframe of that width.
+
+## Optional: review earlier
+
+`/kickoff review` normally runs once, at the end, so a bug in an early ticket can sit unnoticed through every ticket after it. You can run it after each `logic` ticket, or once at the midpoint. Each run costs about 3 to 5 minutes. Unfixed findings go to the backlog, so later reviews do not repeat them.
+
 ## Timed work: a two-hour budget
 
 Before opening Claude: clone, install, run the app, run the tests and lint yourself. If the brief limits what tooling or files you may bring, follow the brief and say what you left out.
@@ -54,6 +60,8 @@ Before opening Claude: clone, install, run the app, run the tests and lint yours
 | 0:25 to 1:35 | New conversation. `/kickoff next`, once per ticket | Ticket commits, journal entries |
 | 1:35 to 1:50 | `/kickoff review`, then fix the top findings only | Fix commits |
 | 1:50 to 2:00 | Final test and lint run, record cuts in `process/context.md`, push | Clean history |
+
+Estimates run low. On one project, tickets estimated at 49 minutes in total took about two hours. Plan for roughly 2.5 times the estimate, and cut early.
 
 At 1:15, look at `process/tickets/todo/`. Anything that will not finish gets a **Cut** entry in the journal (start a message with `journal:`) and a line in the context file. A stated cut is a decision; an unexplained gap is a miss.
 

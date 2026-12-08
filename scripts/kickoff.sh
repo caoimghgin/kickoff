@@ -9,7 +9,7 @@
 #   .claude/hooks/guard-tests.sh         test guard
 #   .claude/hooks/check-commit-msg.sh    ticket-id check, wired into git's commit-msg hook
 #   .claude/settings.json                hook registration (merged if the file exists)
-#   process/                             context.md, JOURNAL.md, README.md, tickets/
+#   process/                             context.md, JOURNAL.md, README.md, tickets/, reviews/
 
 set -u
 
@@ -58,9 +58,11 @@ else
   skipped+=("process/context.md")
 fi
 
-mkdir -p process/tickets/todo process/tickets/done
+mkdir -p process/tickets/todo process/tickets/done process/tickets/backlog process/reviews
 [ -e process/tickets/todo/.gitkeep ] || : > process/tickets/todo/.gitkeep
 [ -e process/tickets/done/.gitkeep ] || : > process/tickets/done/.gitkeep
+[ -e process/tickets/backlog/.gitkeep ] || : > process/tickets/backlog/.gitkeep
+[ -e process/reviews/.gitkeep ] || : > process/reviews/.gitkeep
 
 install_file "$tpl/claude/hooks/check-commit-msg.sh"  ".claude/hooks/check-commit-msg.sh"
 chmod +x .claude/hooks/guard-tests.sh .claude/hooks/check-commit-msg.sh 2>/dev/null
