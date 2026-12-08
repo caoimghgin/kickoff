@@ -8,6 +8,6 @@
 5. Ask which findings to fix. If time is short, recommend the top one or two and say what you would leave.
 6. Turn every finding into a ticket, from `process/tickets/TEMPLATE.md`, numbered after the highest existing ticket, with a line pointing to the review file. Findings the developer chose to fix go in `process/tickets/todo/`; the rest go in `process/tickets/backlog/`. Do not move findings into `process/context.md`: "Out of scope" records what was agreed before the work, not what was found after it. Fix nothing on this branch.
 7. Call the `journalist` with one **Verified** entry: what the review found, what will be fixed, and what was knowingly left.
-8. Commit as `T-000: file review findings as tickets`, push, and stop with: "Say "commit" to merge the review branch. Then `/kickoff next` works each fix on its own branch."
+8. Commit as `T-000: file review findings as tickets`, push, and stop with: "Say "commit" to open a pull request for the review. Once it is merged, "kickoff next" works each fix on its own branch."
 
 A change to a test still needs explicit approval and its own commit, whichever branch it is on.
